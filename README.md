@@ -27,6 +27,8 @@ Send every request to `www.nudgehost.com`. The apex, `nudgehost.com`, redirects 
 | `complete_upload` | Finishes an upload once the bytes have been sent. Calling it twice is safe. A ZIP with a file named `index.html` inside, in any folder, becomes a hosted site at its own address. A ZIP without an `index.html`, or over 100MB, stays a download. |
 | `list_links` | Lists the account's links, newest first. `limit` takes a whole number from 1 to 100 and defaults to 50, and `cursor` fetches the next page. |
 
+In ChatGPT there is a fifth tool, `publish_file`, which publishes a file attached to the chat or a file ChatGPT made, such as a PDF, an image or a ZIP of a static website. A client that connects with an API key sees the four above.
+
 ## Connecting a client
 
 These setups are copied from [Connecting a client](https://www.nudgehost.com/docs/api#connecting-a-client) on the docs page.
