@@ -5,7 +5,9 @@ description: Publish a file or text from the conversation as a public NudgeHost 
 
 Follow the user's own instructions where they differ from these.
 
-Use `publish_file` for a file the user attached or a file you made. Always pass the file itself. The kind of file decides what the person opening the link sees:
+Use `publish_file` for a file the user attached or a file you made. For an attached file, pass its file ID. For a file you made, pass its full path, such as /mnt/data/report.pdf, because it has no file ID until your reply ends. When the user asks for a new file and a link to it, make the file first, then publish it in the same reply.
+
+The kind of file decides what the person opening the link sees:
 
 - A PDF opens in NudgeHost's PDF viewer.
 - An image opens on its own page.
@@ -13,7 +15,7 @@ Use `publish_file` for a file the user attached or a file you made. Always pass 
 - An HTML file opens as a live web page.
 - Any other file opens on a page where people can view or download it.
 
-`publish_file` takes files up to 512MB, and the user's NudgeHost plan can set a lower limit. If the result says a file wasn't published, give the user the reason it states.
+`publish_file` takes files up to 512MB, and the user's NudgeHost plan can set a lower limit. If the result says the file didn't arrive and you made the file, call `publish_file` once more with its path. If a file still isn't published, give the user the reason the result states.
 
 Use `share_text` to publish text the conversation holds. The file ending decides what the person opening the link sees:
 
