@@ -15,7 +15,7 @@ The kind of file decides what the person opening the link sees:
 - An HTML file opens as a live web page.
 - Any other file opens on a page where people can view or download it.
 
-`publish_file` takes files up to 512MB, and the user's NudgeHost plan can set a lower limit. If the result says the file didn't arrive and you made the file, call `publish_file` once more with its path. If a file still isn't published, give the user the reason the result states.
+`publish_file` takes files up to 400MB, and the user's NudgeHost plan can set a lower limit. If the result says the file didn't arrive and you made the file, call `publish_file` once more with its path. If a file still isn't published, give the user the reason the result states.
 
 Use `share_text` to publish text the conversation holds. The file ending decides what the person opening the link sees:
 
