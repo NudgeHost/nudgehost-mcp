@@ -1,9 +1,19 @@
 ---
 name: publish-as-link
-description: Publish text the conversation holds as a public NudgeHost link, or list the links on the user's NudgeHost account. Use when the user asks to publish, share or host a page, document, table or note as a link, or asks which NudgeHost links they have.
+description: Publish a file or text from the conversation as a public NudgeHost link, or list the links on the user's NudgeHost account. Use when the user asks to publish, share or host a PDF, an image, a ZIP of a website, a page, a document, a table or a note as a link, or asks which NudgeHost links they have.
 ---
 
 Follow the user's own instructions where they differ from these.
+
+Use `publish_file` for a file the user attached or a file you made. Always pass the file itself. The kind of file decides what the person opening the link sees:
+
+- A PDF opens in NudgeHost's PDF viewer.
+- An image opens on its own page.
+- A ZIP of 100MB or smaller that holds a file named index.html becomes a website at its own nudgehost.site address.
+- An HTML file opens as a live web page.
+- Any other file opens on a page where people can view or download it.
+
+`publish_file` takes files up to 512MB, and the user's NudgeHost plan can set a lower limit. If the result says a file wasn't published, give the user the reason it states.
 
 Use `share_text` to publish text the conversation holds. The file ending decides what the person opening the link sees:
 
@@ -13,11 +23,13 @@ Use `share_text` to publish text the conversation holds. The file ending decides
 - `.json` opens in a JSON viewer.
 - `.txt`, or any other ending, shows as plain text with a Copy text button.
 
-Each `share_text` call makes a new link, so call it once for each thing the user wants published. One call holds up to 2MB of text. Give the user the link from the result as it is written.
+One `share_text` call holds up to 2MB of text.
+
+Each `publish_file` or `share_text` call makes a new link, so call once for each thing the user wants published. Give the user the link from the result as it is written.
 
 Use `list_links` when the user asks which links they have. It returns the newest first.
 
-If you can't send an HTTP PUT with the file's bytes yourself, as in a ChatGPT chat, don't call create_upload_url. Tell the user to upload the file at https://www.nudgehost.com instead.
+In a ChatGPT chat, don't call create_upload_url. It needs an HTTP PUT with the file's bytes, which a chat can't send. If `publish_file` isn't available, tell the user to upload the file at https://www.nudgehost.com instead.
 
 Every link is public to anyone who has it. Don't publish a password, a key or other private details unless the user asks you to.
 

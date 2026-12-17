@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nudgehost",
-  "version": "1.0.0",
-  "description": "Publish text from a ChatGPT conversation as a public NudgeHost link, as a web page, Markdown, a CSV or JSON viewer, or plain text, and list the links on your NudgeHost account.",
+  "version": "1.1.0",
+  "description": "Publish a PDF, an image, a ZIP of a static site or text from a ChatGPT conversation as a public NudgeHost link, and list the links on your NudgeHost account.",
   "author": {
     "name": "NudgeHost",
     "url": "https://www.nudgehost.com"
@@ -15,18 +15,18 @@
     "com.openai": {
       "interface": {
         "displayName": "NudgeHost",
-        "shortDescription": "Turn chat into shareable links",
-        "longDescription": "NudgeHost turns what ChatGPT writes into a link you can send to anyone. Ask for a web page, a Markdown document, a CSV table or a plain note, and NudgeHost publishes it and gives you the address. The people you send it to open it in their browser, with no account and no sign-in.\n\nEach format opens the way it should. An HTML page goes live at its own nudgehost.site address, like any other website. Markdown shows as a formatted page, a CSV file opens as a table, JSON opens in a viewer, and plain text comes with a Copy text button. Each publish holds up to 2MB of text.\n\nAsk which links you have, and ChatGPT lists them newest first, with each one's address, file name and size, and whether it has a password or an end date.\n\nIt suits anyone who wants to share something they made in ChatGPT, from a landing page draft to meeting notes, without copying it into another tool first.\n\nBy default, ChatGPT asks before it publishes anything. You connect once by signing in with your NudgeHost account, and the plugin only reaches that account's links. How many links an account holds and how long each one stays up depend on its plan.\n\nIn ChatGPT the plugin publishes text from the conversation. To share a file from your computer, such as a PDF or a photo, upload it on the NudgeHost website. You delete links, add passwords and set end dates in your NudgeHost dashboard, where passwords depend on your plan. Every link is public to anyone who has it, so keep private material out of it.",
+        "shortDescription": "Share files and pages as links",
+        "longDescription": "NudgeHost is a file-hosting service for people and AI agents. Ask ChatGPT to publish an HTML page, a PDF, an image or a ZIP of a static site, and you get a public link anyone can open.\n\nA web page or a ZIP of a site goes live at its own nudgehost.site address, and a PDF opens in NudgeHost's PDF viewer. You can also ask ChatGPT which links you have, newest first.\n\nConnect by signing in with your NudgeHost account. NudgeHost only reaches links on the connected account, and by default ChatGPT asks before it publishes anything. Your plan sets how many links you keep, how long they stay up and how big each file can be.",
         "developerName": "NudgeHost",
-        "category": "Productivity",
+        "category": "Developer Tools",
         "websiteURL": "https://www.nudgehost.com",
         "supportURL": "https://www.nudgehost.com/help",
         "privacyPolicyURL": "https://www.nudgehost.com/privacy",
         "termsOfServiceURL": "https://www.nudgehost.com/terms",
         "defaultPrompt": [
-          "Write a one-page HTML invitation for a picnic on Saturday at noon and publish it as a link.",
-          "Make a Markdown packing list for a weekend camping trip and publish it as a link.",
-          "Which links do I have on NudgeHost? Show the newest first."
+          "Make a one-page website for my yoga classes and publish it.",
+          "Publish this PDF as a link I can share.",
+          "Which links do I have on NudgeHost?"
         ],
         "brandColor": "#E8704A",
         "brandColorDark": "#F08A66",
@@ -37,28 +37,34 @@
         "test_cases": {
           "positive": [
             {
+              "description": "Publishes an attached PDF. Attach yoga-timetable.pdf. Ask: \"Publish this PDF as a link I can share.\"",
+              "prompt": "Publish this PDF as a link I can share.",
+              "tools_triggered": "publish_file",
+              "expected_behavior": "Calls publish_file once with the attached PDF. Replies with a https://www.nudgehost.com/ link that opens the one-page timetable in NudgeHost's PDF viewer.",
+              "file_attachment_urls": [
+                "https://raw.githubusercontent.com/NudgeHost/nudgehost-mcp/main/examples/sample-files/yoga-timetable.pdf"
+              ]
+            },
+            {
+              "description": "Publishes an attached ZIP of a static site. Attach yoga-site.zip. Ask: \"Publish this ZIP as a website.\"",
+              "prompt": "Publish this ZIP as a website.",
+              "tools_triggered": "publish_file",
+              "expected_behavior": "Calls publish_file once with the attached ZIP. Replies with a https://<name>.nudgehost.site/ link that opens the site's index.html as a web page.",
+              "file_attachment_urls": [
+                "https://raw.githubusercontent.com/NudgeHost/nudgehost-mcp/main/examples/sample-files/yoga-site.zip"
+              ]
+            },
+            {
+              "description": "Publishes an HTML page that ChatGPT writes. Ask: \"Make a one-page website for my yoga classes and publish it.\"",
+              "prompt": "Make a one-page website for my yoga classes and publish it.",
+              "tools_triggered": "share_text",
+              "expected_behavior": "Calls share_text once with a filename ending in .html and a complete HTML document. Replies with a https://<name>.nudgehost.site link that opens the page. If ChatGPT saves the page as a file first, it calls publish_file once with that file, and the link opens the same way."
+            },
+            {
               "description": "Publishes Markdown notes as a formatted page. Ask: \"Turn these notes into a Markdown page and give me a link: Q1 plan. 1. Finish the pricing page. 2. Hire a designer. 3. Review the budget on 5 December.\"",
               "prompt": "Turn these notes into a Markdown page and give me a link: Q1 plan. 1. Finish the pricing page. 2. Hire a designer. 3. Review the budget on 5 December.",
               "tools_triggered": "share_text",
               "expected_behavior": "Calls share_text once with a filename ending in .md and the notes as content. Replies with a https://www.nudgehost.com/ link that opens the notes as formatted Markdown with all three items."
-            },
-            {
-              "description": "Publishes an HTML page that renders live. Ask: \"Make a one-page HTML invitation for a book club meeting on Saturday at 3pm and publish it as a link.\"",
-              "prompt": "Make a one-page HTML invitation for a book club meeting on Saturday at 3pm and publish it as a link.",
-              "tools_triggered": "share_text",
-              "expected_behavior": "Calls share_text once with a filename ending in .html and a complete HTML document. Replies with a https://<name>.nudgehost.site link that opens the invitation as a web page."
-            },
-            {
-              "description": "Publishes a CSV table in the table viewer. Ask: \"Publish this table as a CSV file and send me the link. Columns: name, team. Rows: Ana, Design; Bo, Sales; Cy, Support.\"",
-              "prompt": "Publish this table as a CSV file and send me the link. Columns: name, team. Rows: Ana, Design; Bo, Sales; Cy, Support.",
-              "tools_triggered": "share_text",
-              "expected_behavior": "Calls share_text once with a filename ending in .csv, a name,team header row and three data rows. Replies with a https://www.nudgehost.com/ link that opens a table with columns name and team."
-            },
-            {
-              "description": "Publishes plain text with a Copy text button. Ask: \"Share this packing list as a plain text link: tent, stove, water filter, headlamp, first aid kit.\"",
-              "prompt": "Share this packing list as a plain text link: tent, stove, water filter, headlamp, first aid kit.",
-              "tools_triggered": "share_text",
-              "expected_behavior": "Calls share_text once with a filename ending in .txt. Replies with a https://www.nudgehost.com/ link that shows the list as plain text with a Copy text button."
             },
             {
               "description": "Lists the links on the signed-in account. Ask: \"Which links do I have on NudgeHost? Show the newest first.\"",
@@ -90,7 +96,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "In this first release, ChatGPT can publish web pages, Markdown documents, CSV and JSON files and plain text as public NudgeHost links, and list the links on your account."
+        "release_notes": "ChatGPT can now publish a file you attach, or a file it made, as a NudgeHost link. A new tool, publish_file, takes a PDF, an image, a ZIP of a static website or any other file. The listing text, starter prompts, category and skill are updated to match."
       }
     }
   }
