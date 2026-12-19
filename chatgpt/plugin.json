@@ -55,22 +55,25 @@
               ]
             },
             {
+              "description": "Publishes an attached image. Attach yoga-poster.png. Ask: \"Publish this image as a link I can share.\"",
+              "prompt": "Publish this image as a link I can share.",
+              "tools_triggered": "publish_file",
+              "expected_behavior": "Calls publish_file once with the attached image. Replies with a https://www.nudgehost.com/ link that opens the poster.",
+              "file_attachment_urls": [
+                "https://raw.githubusercontent.com/NudgeHost/nudgehost-mcp/main/examples/sample-files/yoga-poster.png"
+              ]
+            },
+            {
               "description": "Publishes an HTML page that ChatGPT writes. Ask: \"Make a one-page website for my yoga classes and publish it.\"",
               "prompt": "Make a one-page website for my yoga classes and publish it.",
               "tools_triggered": "share_text",
-              "expected_behavior": "Calls share_text once with a filename ending in .html and a complete HTML document. Replies with a https://<name>.nudgehost.site link that opens the page. If ChatGPT saves the page as a file first, it calls publish_file once with that file, and the link opens the same way."
-            },
-            {
-              "description": "Publishes Markdown notes as a formatted page. Ask: \"Turn these notes into a Markdown page and give me a link: Q1 plan. 1. Finish the pricing page. 2. Hire a designer. 3. Review the budget on 5 December.\"",
-              "prompt": "Turn these notes into a Markdown page and give me a link: Q1 plan. 1. Finish the pricing page. 2. Hire a designer. 3. Review the budget on 5 December.",
-              "tools_triggered": "share_text",
-              "expected_behavior": "Calls share_text once with a filename ending in .md and the notes as content. Replies with a https://www.nudgehost.com/ link that opens the notes as formatted Markdown with all three items."
+              "expected_behavior": "Calls share_text with a filename ending in .html and a complete HTML document, and one link is made. Replies with a https://<name>.nudgehost.site link that opens the page. If ChatGPT saves the page as a file first, it calls publish_file once with that file, and the link opens the same way."
             },
             {
               "description": "Lists the links on the signed-in account. Ask: \"Which links do I have on NudgeHost? Show the newest first.\"",
               "prompt": "Which links do I have on NudgeHost? Show the newest first.",
               "tools_triggered": "list_links",
-              "expected_behavior": "Calls list_links. Replies with the account's links newest first, each with its address and file name, including the sample links already on the test account."
+              "expected_behavior": "Calls list_links once. Replies with the account's links newest first, including the sample links already on the test account."
             }
           ],
           "negative": [
@@ -92,11 +95,11 @@
           ]
         },
         "commerce": false,
-        "demo_recording_url": "https://www.nudgehost.com/chatgpt-plugin-demo"
+        "demo_recording_url": "https://www.nudgehost.com/chatgpt-demo-video"
       },
       "publication": {
         "countries": [],
-        "release_notes": "ChatGPT can now publish a file you attach, or a file it made, as a NudgeHost link. A new tool, publish_file, takes a PDF, an image, a ZIP of a static website or any other file. The listing text, starter prompts, category and skill are updated to match."
+        "release_notes": "ChatGPT can now publish a file you attach, or a file it made in the chat, as a NudgeHost link. The new publish_file tool takes a PDF, an image, a ZIP of a static website or any other file up to 400MB, or your plan's file size limit if that is lower. A ZIP of 100MB or less goes live as a website at its own nudgehost.site address. You sign in the same way as before. The listing text, starter prompts, category and skill are updated to match."
       }
     }
   }

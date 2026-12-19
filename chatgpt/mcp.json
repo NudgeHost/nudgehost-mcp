@@ -11,7 +11,10 @@
             "client": {
               "mode": "dcr"
             },
-            "oidcEnabled": false
+            "oidcEnabled": false,
+            "authorizationUrl": "https://clerk.nudgehost.com/oauth/authorize",
+            "tokenUrl": "https://clerk.nudgehost.com/oauth/token",
+            "registrationUrl": "https://clerk.nudgehost.com/oauth/register"
           }
         }
       }
