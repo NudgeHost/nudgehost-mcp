@@ -27,7 +27,7 @@ Use `share_text` to publish text the conversation holds. The file ending decides
 
 One `share_text` call holds up to 2MB of text.
 
-Each `publish_file` or `share_text` call makes a new link, so call once for each thing the user wants published. Give the user the link from the result as it is written.
+Each `share_text` call makes a new link. When `publish_file` gets the same file again within 10 minutes, it returns the first link, and a different file makes a new link. Call once for each thing the user wants published. Give the user the link from the result as it is written.
 
 Use `list_links` when the user asks which links they have. It returns the newest first.
 
