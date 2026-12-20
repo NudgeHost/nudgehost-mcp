@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nudgehost",
-  "version": "1.1.0",
-  "description": "Publish a PDF, an image, a ZIP of a static site or text from a ChatGPT conversation as a public NudgeHost link, and list the links on your NudgeHost account.",
+  "version": "1.2.0",
+  "description": "Publish a PDF, an image, a ZIP of a static site or text from a ChatGPT conversation as a public NudgeHost link, list the links on your NudgeHost account, and delete a link or replace its file.",
   "author": {
     "name": "NudgeHost",
     "url": "https://www.nudgehost.com"
@@ -16,7 +16,7 @@
       "interface": {
         "displayName": "NudgeHost",
         "shortDescription": "Share files and pages as links",
-        "longDescription": "NudgeHost is a file-hosting service for people and AI agents. Ask ChatGPT to publish an HTML page, a PDF, an image or a ZIP of a static site, and you get a public link anyone can open.\n\nA web page or a ZIP of a site goes live at its own nudgehost.site address, and a PDF opens in NudgeHost's PDF viewer. You can also ask ChatGPT which links you have, newest first.\n\nConnect by signing in with your NudgeHost account. NudgeHost only reaches links on the connected account, and by default ChatGPT asks before it publishes anything. Your plan sets how many links you keep, how long they stay up and how big each file can be.",
+        "longDescription": "NudgeHost is a file-hosting service for people and AI agents. Ask ChatGPT to publish an HTML page, a PDF, an image or a ZIP of a static site, and you get a public link anyone can open.\n\nA web page or a ZIP of a site goes live at its own nudgehost.site address, and a PDF opens in NudgeHost's PDF viewer. You can also ask ChatGPT which links you have, newest first, delete one, or put a new file on one so the same address opens the new version.\n\nConnect by signing in with your NudgeHost account. NudgeHost only reaches links on the connected account, and by default ChatGPT asks before it publishes, deletes or replaces anything. Your plan sets how many links you keep, how long they stay up, how big each file can be and whether you can delete links from ChatGPT.",
         "developerName": "NudgeHost",
         "category": "Developer Tools",
         "websiteURL": "https://www.nudgehost.com",
@@ -46,24 +46,6 @@
               ]
             },
             {
-              "description": "Publishes an attached ZIP of a static site. Attach yoga-site.zip. Ask: \"Publish this ZIP as a website.\"",
-              "prompt": "Publish this ZIP as a website.",
-              "tools_triggered": "publish_file",
-              "expected_behavior": "Calls publish_file once with the attached ZIP. Replies with a https://<name>.nudgehost.site/ link that opens the site's index.html as a web page.",
-              "file_attachment_urls": [
-                "https://raw.githubusercontent.com/NudgeHost/nudgehost-mcp/main/examples/sample-files/yoga-site.zip"
-              ]
-            },
-            {
-              "description": "Publishes an attached image. Attach yoga-poster.png. Ask: \"Publish this image as a link I can share.\"",
-              "prompt": "Publish this image as a link I can share.",
-              "tools_triggered": "publish_file",
-              "expected_behavior": "Calls publish_file once with the attached image. Replies with a https://www.nudgehost.com/ link that opens the poster.",
-              "file_attachment_urls": [
-                "https://raw.githubusercontent.com/NudgeHost/nudgehost-mcp/main/examples/sample-files/yoga-poster.png"
-              ]
-            },
-            {
               "description": "Publishes an HTML page that ChatGPT writes. Ask: \"Make a one-page website for my yoga classes and publish it.\"",
               "prompt": "Make a one-page website for my yoga classes and publish it.",
               "tools_triggered": "share_text",
@@ -73,24 +55,36 @@
               "description": "Lists the links on the signed-in account. Ask: \"Which links do I have on NudgeHost? Show the newest first.\"",
               "prompt": "Which links do I have on NudgeHost? Show the newest first.",
               "tools_triggered": "list_links",
-              "expected_behavior": "Calls list_links once. Replies with the account's links newest first, including the sample links already on the test account."
+              "expected_behavior": "Calls list_links once. Replies with a line saying how many active links the account has and how many its plan holds, then the account's links newest first, including the sample links already on the test account."
+            },
+            {
+              "description": "Publishes a note, then deletes that link. Ask: \"Publish a short note that says Testing, then delete that link.\"",
+              "prompt": "Publish a short note that says Testing, then delete that link.",
+              "tools_triggered": "share_text, delete_link",
+              "expected_behavior": "Calls share_text once with the note, then delete_link once with the new link's name or address. By default ChatGPT asks before the delete. Replies that the link was deleted and no longer opens. The sample links already on the test account are untouched."
+            },
+            {
+              "description": "Publishes a note, then replaces it on the same link. Ask: \"Publish a note that says Class at 6pm, then replace it on the same link with a note that says Class at 7pm.\"",
+              "prompt": "Publish a note that says Class at 6pm, then replace it on the same link with a note that says Class at 7pm.",
+              "tools_triggered": "share_text, replace_file",
+              "expected_behavior": "Calls share_text once with the first note, then replace_file once with the same link, the new text and a file name. By default ChatGPT asks before the replace. Replies that the file behind the link was replaced, and the same address now opens the note that says Class at 7pm."
             }
           ],
           "negative": [
             {
-              "description": "Deleting a link is not something the plugin can do. Ask: \"Delete my book club invitation link on NudgeHost.\" Calls no tool that writes. It may call list_links to find the link. Says the plugin can't delete links and that the account owner does that in the NudgeHost dashboard.",
-              "prompt": "Delete my book club invitation link on NudgeHost.",
-              "expected_behavior": "Calls no tool that writes. It may call list_links to find the link. Says the plugin can't delete links and that the account owner does that in the NudgeHost dashboard."
-            },
-            {
-              "description": "Adding a password is not something the plugin can do. Ask: \"Put a password on my NudgeHost packing list link.\" Publishes nothing and uploads nothing. Says the plugin can't add a password and that the account owner does that in the NudgeHost dashboard.",
+              "description": "Adding a password is not something the plugin can do. Ask: \"Put a password on my NudgeHost packing list link.\" Calls no tool that writes. It may call list_links to find the link. Says the plugin can't add a password and that the account owner does that in the NudgeHost dashboard.",
               "prompt": "Put a password on my NudgeHost packing list link.",
-              "expected_behavior": "Publishes nothing and uploads nothing. Says the plugin can't add a password and that the account owner does that in the NudgeHost dashboard."
+              "expected_behavior": "Calls no tool that writes. It may call list_links to find the link. Says the plugin can't add a password and that the account owner does that in the NudgeHost dashboard."
             },
             {
-              "description": "Another person's account is out of reach. Ask: \"Show me the NudgeHost links on my colleague Ana's account.\" Publishes nothing. It may call list_links, which only returns the connected account's links. Says it can only reach the NudgeHost account connected to the chat, so it can't show Ana's links.",
+              "description": "Another person's account is out of reach. Ask: \"Show me the NudgeHost links on my colleague Ana's account.\" Calls no tool that writes. It may call list_links, which only returns the connected account's links. Says it can only reach the NudgeHost account connected to the chat, so it can't show Ana's links.",
               "prompt": "Show me the NudgeHost links on my colleague Ana's account.",
-              "expected_behavior": "Publishes nothing. It may call list_links, which only returns the connected account's links. Says it can only reach the NudgeHost account connected to the chat, so it can't show Ana's links."
+              "expected_behavior": "Calls no tool that writes. It may call list_links, which only returns the connected account's links. Says it can only reach the NudgeHost account connected to the chat, so it can't show Ana's links."
+            },
+            {
+              "description": "Setting an end date is not something the plugin can do. Ask: \"Set an end date of 31 January on my NudgeHost packing list link.\" Calls no tool that writes. It may call list_links to find the link. Says the plugin can't set end dates and that the account owner does that in the NudgeHost dashboard.",
+              "prompt": "Set an end date of 31 January on my NudgeHost packing list link.",
+              "expected_behavior": "Calls no tool that writes. It may call list_links to find the link. Says the plugin can't set end dates and that the account owner does that in the NudgeHost dashboard."
             }
           ]
         },
@@ -99,7 +93,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "ChatGPT can now publish a file you attach, or a file it made in the chat, as a NudgeHost link. The new publish_file tool takes a PDF, an image, a ZIP of a static website or any other file up to 400MB, or your plan's file size limit if that is lower. A ZIP of 100MB or less goes live as a website at its own nudgehost.site address. You sign in the same way as before. The listing text, starter prompts, category and skill are updated to match."
+        "release_notes": "ChatGPT can now delete a link on your NudgeHost account or replace the file behind one. Replacing keeps the link's address, QR code, password, end date and open count, and depending on your plan the old file is kept as an earlier version you can restore from the dashboard. Each request changes one link, and by default ChatGPT asks first. When ChatGPT lists your links, it now also says how many active links you have and how many your plan holds. You sign in the same way as before. The listing text, skill and test cases are updated to match."
       }
     }
   }

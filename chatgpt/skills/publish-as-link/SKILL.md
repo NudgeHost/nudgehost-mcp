@@ -1,6 +1,6 @@
 ---
 name: publish-as-link
-description: Publish a file or text from the conversation as a public NudgeHost link, or list the links on the user's NudgeHost account. Use when the user asks to publish, share or host a PDF, an image, a ZIP of a website, a page, a document, a table or a note as a link, or asks which NudgeHost links they have.
+description: Publish a file or text from the conversation as a public NudgeHost link, list the links on the user's NudgeHost account, delete one of them or replace the file behind one. Use when the user asks to publish, share or host a PDF, an image, a ZIP of a website, a page, a document, a table or a note as a link, asks which NudgeHost links they have, or asks to delete, update or change a link they already have.
 ---
 
 Follow the user's own instructions where they differ from these.
@@ -29,10 +29,16 @@ One `share_text` call holds up to 2MB of text.
 
 Each `share_text` call makes a new link. When `publish_file` gets the same file again within 10 minutes, it returns the first link, and a different file makes a new link. Call once for each thing the user wants published. Give the user the link from the result as it is written.
 
-Use `list_links` when the user asks which links they have. It returns the newest first.
+Use `list_links` when the user asks which links they have. It returns the newest first, after a line saying how many active links the account has and how many its plan holds.
+
+Use `delete_link` when the user asks to delete, remove or take down a link. It deletes one link per call. If the user hasn't said exactly which link, call `list_links` and ask them to pick one. Before calling, tell the user a deleted link can't be brought back. Delete only links the user asks you to delete, and don't offer to delete links when a plan's limit refuses a publish.
+
+Use `replace_file` when the user asks to update or change a file or page they already published, so the people who have the link see the new version at the same address. Name one link per call, and if the user hasn't said exactly which link, call `list_links` and ask them to pick one. Send an attached file's ID or the path of a file you made, as with `publish_file`, or send the whole new text with a `filename` whose ending decides how the link opens. A web page or a website takes only an HTML file or a ZIP that holds index.html. Publish a new link instead only when the user asks for a separate one. The result says whether the old file was kept as an earlier version.
+
+If `delete_link` or `replace_file` says nothing changed, give the user the reason the result states.
 
 In a ChatGPT chat, don't call create_upload_url. It needs an HTTP PUT with the file's bytes, which a chat can't send. If `publish_file` isn't available, tell the user to upload the file at https://www.nudgehost.com instead.
 
 Every link is public to anyone who has it. Don't publish a password, a key or other private details unless the user asks you to.
 
-This plugin can't delete links, add passwords or set end dates. The account owner does those in the NudgeHost dashboard at https://www.nudgehost.com/dashboard, where passwords depend on the plan. Say this when the user asks for one of them.
+This plugin can't add passwords or set end dates. The account owner does those in the NudgeHost dashboard at https://www.nudgehost.com/dashboard, where passwords depend on the plan. Say this when the user asks for one of them.
