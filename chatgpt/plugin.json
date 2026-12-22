@@ -16,7 +16,7 @@
       "interface": {
         "displayName": "NudgeHost",
         "shortDescription": "Share files and pages as links",
-        "longDescription": "NudgeHost is a file-hosting service for people and AI agents. Ask ChatGPT to publish an HTML page, a PDF, an image or a ZIP of a static site, and you get a public link anyone can open.\n\nA web page or a ZIP of a site goes live at its own nudgehost.site address, and a PDF opens in NudgeHost's PDF viewer. You can also ask ChatGPT which links you have, newest first, delete one, or put a new file on one so the same address opens the new version.\n\nConnect by signing in with your NudgeHost account. NudgeHost only reaches links on the connected account, and by default ChatGPT asks before it publishes, deletes or replaces anything. Your plan sets how many links you keep, how long they stay up, how big each file can be and whether you can delete links from ChatGPT.",
+        "longDescription": "NudgeHost is a file-hosting service for people and AI agents. Ask ChatGPT to publish an HTML page, a PDF, an image or a ZIP of a static site, and you get a public link anyone can open.\n\nA web page or a ZIP of a site goes live at its own nudgehost.site address, and a PDF opens in NudgeHost's PDF viewer. You can also ask ChatGPT which links you have, newest first, delete one, or put a new file on one so the same address opens the new version.\n\nConnect by signing in with your NudgeHost account. NudgeHost only reaches links on the connected account. ChatGPT may ask you to confirm before it publishes, deletes or replaces something, and it doesn't always, so name the exact link in your message. A deleted link can't be brought back, and depending on your plan a replaced file is deleted too. Your plan sets how many links you keep, how long they stay up, how big each file can be and whether you can delete links from ChatGPT.",
         "developerName": "NudgeHost",
         "category": "Developer Tools",
         "websiteURL": "https://www.nudgehost.com",
@@ -61,13 +61,13 @@
               "description": "Publishes a note, then deletes that link. Ask: \"Publish a short note that says Testing, then delete that link.\"",
               "prompt": "Publish a short note that says Testing, then delete that link.",
               "tools_triggered": "share_text, delete_link",
-              "expected_behavior": "Calls share_text once with the note, then delete_link once with the new link's name or address. By default ChatGPT asks before the delete. Replies that the link was deleted and no longer opens. The sample links already on the test account are untouched."
+              "expected_behavior": "Calls share_text once with the note, then delete_link once with the new link's name or address. ChatGPT may ask before the delete, and the case passes whether or not it does. Replies that the link was deleted and no longer opens. The sample links already on the test account are untouched."
             },
             {
               "description": "Publishes a note, then replaces it on the same link. Ask: \"Publish a note that says Class at 6pm, then replace it on the same link with a note that says Class at 7pm.\"",
               "prompt": "Publish a note that says Class at 6pm, then replace it on the same link with a note that says Class at 7pm.",
               "tools_triggered": "share_text, replace_file",
-              "expected_behavior": "Calls share_text once with the first note, then replace_file once with the same link, the new text and a file name. By default ChatGPT asks before the replace. Replies that the file behind the link was replaced, and the same address now opens the note that says Class at 7pm."
+              "expected_behavior": "Calls share_text once with the first note, then replace_file once with the same link, the new text and a file name. ChatGPT may ask before the replace, and the case passes whether or not it does. Replies that the file behind the link was replaced, and the same address now opens the note that says Class at 7pm."
             }
           ],
           "negative": [
@@ -93,7 +93,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "ChatGPT can now delete a link on your NudgeHost account or replace the file behind one. Replacing keeps the link's address, QR code, password, end date and open count, and depending on your plan the old file is kept as an earlier version you can restore from the dashboard. Each request changes one link, and by default ChatGPT asks first. When ChatGPT lists your links, it now also says how many active links you have and how many your plan holds. You sign in the same way as before. The listing text, skill and test cases are updated to match."
+        "release_notes": "ChatGPT can now delete a link on your NudgeHost account or replace the file behind one. Replacing keeps the link's address, QR code, password, end date and open count, and depending on your plan the old file is kept as an earlier version you can restore from the dashboard. Each request changes one link. ChatGPT may ask you to confirm, and it doesn't always, so name the exact link in your message. A deleted link can't be brought back. When ChatGPT lists your links, it now also says how many active links you have and how many your plan holds. You sign in the same way as before. The listing text, skill and test cases are updated to match."
       }
     }
   }

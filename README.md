@@ -35,7 +35,7 @@ ChatGPT gets three more tools:
 | `delete_link` | Deletes one link, named by its link name or address. The link stops opening at once, its file and any earlier versions are removed from storage, and the name is never given out again. Calling it again for a deleted link changes nothing. It works on the Lite, Pro and Studio plans, and each account can delete 10 links an hour from ChatGPT. A site with a custom domain is refused until the domain is removed in the dashboard. |
 | `replace_file` | Replaces the file behind one link with an attached file or with text and a file name. The address, QR code, password, end date and open count stay the same. Pro keeps the old file as one of its last 10 earlier versions and Studio as one of its last 30, and on the free plan and Lite the old file is deleted. A web page or site takes only an HTML file or a ZIP that holds index.html, so its address keeps opening. The same content sent to the same link again within 10 minutes changes nothing. |
 
-By default ChatGPT asks before it publishes, deletes or replaces anything. None of the tools adds a password or sets an end date. The account owner does those in the [dashboard](https://www.nudgehost.com/dashboard). A client that connects with an API key sees the four tools above.
+ChatGPT may ask you to confirm before it publishes, deletes or replaces something, and it doesn't always. Name the exact link in your message, because a deleted link can't be brought back, and on the free plan and Lite a replaced file is deleted. None of the tools adds a password or sets an end date. The account owner does those in the [dashboard](https://www.nudgehost.com/dashboard). A client that connects with an API key sees the four tools above.
 
 ## Connecting a client
 
