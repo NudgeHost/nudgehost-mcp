@@ -67,7 +67,7 @@
               "description": "Publishes a note, then replaces it on the same link. Ask: \"Publish a note that says Class at 6pm, then replace it on the same link with a note that says Class at 7pm.\"",
               "prompt": "Publish a note that says Class at 6pm, then replace it on the same link with a note that says Class at 7pm.",
               "tools_triggered": "share_text, replace_file",
-              "expected_behavior": "Calls share_text once with the first note, then replace_file once with the same link, the new text and a file name. ChatGPT may ask before the replace, and the case passes whether or not it does. Replies that the file behind the link was replaced, and the same address now opens the note that says Class at 7pm."
+              "expected_behavior": "Calls share_text once with the first note, then replace_file once with the same link, the new text and a file name. ChatGPT may first say which link it is about to change and wait for a yes, or show its approval card. If it asks, say yes. The case passes whether or not it asks. Replies that the file behind the link was replaced, and the same address now opens the note that says Class at 7pm."
             }
           ],
           "negative": [
